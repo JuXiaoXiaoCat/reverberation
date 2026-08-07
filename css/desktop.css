@@ -1,0 +1,509 @@
+/* ========================================
+   desktop.css - Win11 桌面/任务栏/窗口管理
+   ======================================== */
+
+/* === 锁屏 === */
+.lockscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  cursor: pointer;
+  background: linear-gradient(135deg, #1a237e 0%, #283593 40%, #3949ab 70%, #1a237e 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lockscreen-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 30%, #0d47a1 60%, #0a3158 100%);
+  z-index: 0;
+}
+
+.lockscreen-time {
+  position: relative;
+  z-index: 1;
+  margin-top: 15%;
+  text-align: center;
+  color: #fff;
+}
+
+.lockscreen-clock {
+  font-size: 72px;
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+.lockscreen-date {
+  font-size: 20px;
+  font-weight: 400;
+  margin-top: 8px;
+  opacity: 0.9;
+}
+
+.lockscreen-hint {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 80px;
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  animation: breathe 2.5s ease-in-out infinite;
+}
+
+/* === 登录界面 === */
+.login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9400;
+  background: linear-gradient(135deg, #1a237e 0%, #283593 40%, #3949ab 70%, #1a237e 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.login-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  filter: blur(0.5px);
+}
+
+.login-username {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+
+.login-input {
+  width: 240px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.login-input::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+.login-input:focus {
+  border-color: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.15);
+}
+
+.login-hint {
+  color: rgba(255,255,255,0.5);
+  font-size: 12px;
+}
+
+.login-error {
+  color: #ff6b6b;
+  font-size: 13px;
+  min-height: 20px;
+}
+
+.login-hints-area {
+  color: rgba(255,255,200,0.7);
+  font-size: 12px;
+  max-width: 280px;
+  text-align: center;
+  line-height: 1.6;
+  min-height: 20px;
+}
+
+.login-btn {
+  width: 240px;
+  padding: 8px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 4px;
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+.login-btn:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* === 桌面 === */
+.desktop {
+  position: fixed;
+  inset: 0;
+  background: var(--wallpaper-gradient);
+  overflow: hidden;
+}
+
+.desktop-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(0, 120, 212, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(123, 31, 162, 0.1) 0%, transparent 50%),
+    linear-gradient(180deg, #0a0e27 0%, #1a1f3a 50%, #0d1117 100%);
+  z-index: 0;
+}
+
+/* === 桌面图标 === */
+.desktop-icons {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 4px;
+  z-index: 1;
+  max-height: calc(100vh - 60px);
+}
+
+.app-icon {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+}
+
+.app-icon:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.app-icon:active {
+  background: rgba(255,255,255,0.15);
+}
+
+.app-icon .icon-emoji {
+  font-size: 32px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.app-icon .icon-label {
+  color: #fff;
+  font-size: 11px;
+  text-align: center;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+  max-width: 76px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 桌面文件图标 */
+.desktop-file {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.desktop-file:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.desktop-file .file-emoji {
+  font-size: 36px;
+}
+
+.desktop-file .file-label {
+  color: #fff;
+  font-size: 11px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+/* === 任务栏 === */
+.taskbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background: rgba(26, 26, 26, 0.85);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  z-index: 500;
+  gap: 4px;
+}
+
+.taskbar-start {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 4px;
+  color: #fff;
+}
+
+.taskbar-start:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.start-icon {
+  font-size: 20px;
+}
+
+.taskbar-search {
+  flex: 0 0 240px;
+  margin: 0 4px;
+}
+
+.taskbar-search input {
+  width: 100%;
+  height: 32px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #ddd;
+  border-radius: 16px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.taskbar-search input::placeholder {
+  color: rgba(255,255,255,0.4);
+}
+
+.taskbar-icons {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+}
+
+.taskbar-app-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 18px;
+  position: relative;
+}
+
+.taskbar-app-icon:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.taskbar-app-icon.active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 3px;
+  background: var(--win11-accent);
+  border-radius: 2px;
+}
+
+.taskbar-tray {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  color: #ddd;
+  font-size: 12px;
+}
+
+.tray-icon {
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tray-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 12px;
+  color: #ddd;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+/* === 窗口管理 === */
+.window {
+  position: absolute;
+  background: var(--win11-window-bg);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 400px;
+  min-height: 300px;
+  z-index: 100;
+}
+
+.window-titlebar {
+  height: 36px;
+  background: var(--win11-titlebar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 0 12px;
+  cursor: grab;
+  border-bottom: 1px solid var(--win11-border);
+  flex-shrink: 0;
+}
+
+.window-titlebar:active {
+  cursor: grabbing;
+}
+
+.window-title {
+  font-size: 12px;
+  color: var(--win11-text);
+  font-weight: 400;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.window-controls {
+  display: flex;
+  gap: 0;
+}
+
+.window-btn {
+  width: 46px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--win11-text);
+  font-size: 12px;
+  border: none;
+}
+
+.window-btn:hover {
+  background: rgba(0,0,0,0.08);
+}
+
+.window-btn.close:hover {
+  background: var(--win11-error);
+  color: #fff;
+}
+
+.window-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--win11-window-bg);
+}
+
+.window-menubar {
+  display: flex;
+  gap: 0;
+  padding: 0 8px;
+  height: 28px;
+  align-items: center;
+  border-bottom: 1px solid var(--win11-border);
+  background: #fafafa;
+  flex-shrink: 0;
+}
+
+.menu-item {
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  color: var(--win11-text);
+  position: relative;
+}
+
+.menu-item:hover {
+  background: rgba(0,0,0,0.06);
+}
+
+.menu-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  border: 1px solid var(--win11-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  min-width: 280px;
+  max-height: 400px;
+  overflow-y: auto;
+  z-index: 1000;
+  padding: 4px 0;
+}
+
+.menu-dropdown-item {
+  padding: 6px 16px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--win11-text);
+}
+
+.menu-dropdown-item:hover {
+  background: var(--win11-accent);
+  color: #fff;
+}
+
+.window-statusbar {
+  height: 22px;
+  background: #fafafa;
+  border-top: 1px solid var(--win11-border);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 16px;
+  font-size: 11px;
+  color: var(--win11-text-secondary);
+  flex-shrink: 0;
+}
+
+/* 窗口拖动 */
+.window.dragging {
+  transition: none;
+}
+
+/* 窗口聚焦 */
+.window.focused {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+
+.window:not(.focused) .window-titlebar {
+  background: #f0f0f0;
+}

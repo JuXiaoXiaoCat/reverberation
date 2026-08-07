@@ -1,0 +1,1133 @@
+/* ========================================
+   apps.css - 各应用窗口内部样式
+   ======================================== */
+
+/* === 记事本 === */
+.notepad-content {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 20px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--win11-text);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.notepad-content .garbled {
+  color: #999;
+  letter-spacing: -1px;
+}
+
+.notepad-content .echo-version-btn {
+  display: inline-block;
+  padding: 2px 10px;
+  margin: 0 2px;
+  border: 1px solid var(--win11-border);
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  background: #fff;
+}
+
+.notepad-content .echo-version-btn.active {
+  background: var(--echo-color);
+  color: #fff;
+  border-color: var(--echo-color);
+}
+
+.notepad-content .echo-banner {
+  background: rgba(179, 136, 255, 0.1);
+  border: 1px solid rgba(179, 136, 255, 0.3);
+  border-radius: 6px;
+  padding: 8px 14px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--echo-color);
+}
+
+.notepad-content .echo-text {
+  color: var(--echo-color);
+  font-style: italic;
+}
+
+/* === 邮箱 === */
+.email-app {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.email-sidebar {
+  width: 180px;
+  background: #fafafa;
+  border-right: 1px solid var(--win11-border);
+  padding: 8px 0;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.email-folder {
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--win11-text);
+}
+
+.email-folder:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+.email-folder.active {
+  background: rgba(0, 120, 212, 0.1);
+  color: var(--win11-accent);
+  font-weight: 500;
+}
+
+.email-folder .badge {
+  background: var(--win11-accent);
+  color: #fff;
+  border-radius: 10px;
+  padding: 0 6px;
+  font-size: 10px;
+  min-width: 18px;
+  text-align: center;
+}
+
+.email-list-panel {
+  width: 340px;
+  border-right: 1px solid var(--win11-border);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.email-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--win11-border);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.email-item:hover {
+  background: rgba(0,0,0,0.03);
+}
+
+.email-item.active {
+  background: rgba(0, 120, 212, 0.08);
+}
+
+.email-item.unread {
+  font-weight: 600;
+}
+
+.email-item .email-from {
+  font-size: 13px;
+  color: var(--win11-text);
+  margin-bottom: 2px;
+}
+
+.email-item .email-subject {
+  font-size: 12px;
+  color: var(--win11-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.email-item .email-date {
+  font-size: 11px;
+  color: #999;
+  float: right;
+}
+
+.email-item .email-star {
+  color: #ffc107;
+  font-size: 12px;
+}
+
+.email-item .email-locked {
+  color: #999;
+  font-size: 11px;
+  font-style: italic;
+}
+
+.email-detail-panel {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  background: #fff;
+}
+
+.email-detail-panel .detail-header {
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--win11-border);
+  padding-bottom: 12px;
+}
+
+.email-detail-panel .detail-subject {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.email-detail-panel .detail-meta {
+  font-size: 12px;
+  color: var(--win11-text-secondary);
+  display: flex;
+  gap: 20px;
+}
+
+.email-detail-panel .detail-body {
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+.email-detail-panel .detail-body .garbled {
+  color: #aaa;
+  letter-spacing: -1px;
+}
+
+.email-detail-panel .attachment-area {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  border: 1px solid var(--win11-border);
+}
+
+.email-detail-panel .attachment-area .att-name {
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.email-detail-panel .attachment-area .att-locked {
+  color: #999;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.email-detail-panel .attachment-area .att-password-input {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.email-detail-panel .attachment-area .att-password-input input {
+  width: 160px;
+  font-size: 13px;
+}
+
+.email-detail-panel .attachment-area .att-password-input button {
+  padding: 4px 12px;
+  background: var(--win11-accent);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.email-detail-panel .attachment-content {
+  margin-top: 12px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--win11-border);
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.email-login-page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.email-login-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 36px 40px;
+  width: 360px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+.email-login-card .login-logo {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 24px;
+}
+
+.email-login-card .login-logo span {
+  color: var(--win11-accent);
+}
+
+.email-login-card input {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.email-login-card .login-submit {
+  width: 100%;
+  padding: 10px;
+  background: var(--win11-accent);
+  color: #fff;
+  border-radius: 6px;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.email-login-card .login-submit:hover {
+  background: var(--win11-accent-hover);
+}
+
+.email-login-card .login-error-msg {
+  color: var(--win11-error);
+  font-size: 12px;
+  text-align: center;
+  min-height: 18px;
+}
+
+.email-login-card .login-hint-msg {
+  color: #999;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 8px;
+  min-height: 18px;
+  line-height: 1.6;
+}
+
+/* === 浏览器 === */
+.browser-app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.browser-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #f0f0f0;
+  border-bottom: 1px solid var(--win11-border);
+  flex-shrink: 0;
+}
+
+.browser-toolbar button {
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  color: var(--win11-text);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.browser-toolbar button:hover {
+  background: rgba(0,0,0,0.06);
+}
+
+.browser-address {
+  flex: 1;
+  padding: 4px 12px;
+  background: #fff;
+  border: 1px solid var(--win11-border);
+  border-radius: 16px;
+  font-size: 12px;
+  color: var(--win11-text-secondary);
+}
+
+.browser-content {
+  flex: 1;
+  overflow: auto;
+  background: #fff;
+  padding: 20px 28px;
+}
+
+.browser-no-network {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+}
+
+.browser-no-network .no-net-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.browser-bookmarks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.browser-bookmark-folder {
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.browser-bookmark-folder .folder-arrow {
+  font-size: 10px;
+  transition: transform 0.2s;
+}
+
+.browser-bookmark-folder.open .folder-arrow {
+  transform: rotate(90deg);
+}
+
+.browser-bookmark-items {
+  margin-left: 20px;
+  display: none;
+}
+
+.browser-bookmark-items.open {
+  display: block;
+}
+
+.browser-bookmark-item {
+  padding: 4px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--win11-accent);
+  border-radius: 4px;
+}
+
+.browser-bookmark-item:hover {
+  background: rgba(0,120,212,0.08);
+  text-decoration: underline;
+}
+
+.browser-bookmark-item.encrypted {
+  color: #999;
+}
+
+.browser-history-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.browser-history-item {
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.browser-history-item:hover {
+  background: rgba(0,0,0,0.03);
+}
+
+.browser-history-item .hist-time {
+  color: #999;
+  font-size: 12px;
+  min-width: 100px;
+}
+
+.browser-history-item .hist-query {
+  color: var(--win11-accent);
+}
+
+.browser-cached-page {
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  color: var(--win11-text);
+}
+
+.browser-cached-page .page-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--win11-border);
+}
+
+.browser-cached-page .garbled {
+  color: #aaa;
+}
+
+.browser-cached-page .warning {
+  color: var(--win11-error);
+  font-size: 12px;
+  margin-top: 16px;
+  font-style: italic;
+}
+
+/* === 微信 === */
+.wechat-app {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.wechat-sidebar {
+  width: 200px;
+  background: #2e2e2e;
+  border-right: 1px solid #1a1a1a;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.wechat-chat-item {
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.wechat-chat-item:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.wechat-chat-item.active {
+  background: rgba(255,255,255,0.08);
+}
+
+.wechat-chat-item .chat-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.wechat-chat-item .chat-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.wechat-chat-item .chat-name {
+  color: #ddd;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.wechat-chat-item .chat-preview {
+  color: #888;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wechat-chat-item.deleted {
+  opacity: 0.4;
+}
+
+.wechat-chat-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+}
+
+.wechat-chat-header {
+  height: 48px;
+  background: #f5f5f5;
+  border-bottom: 1px solid var(--win11-border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.wechat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wechat-msg-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wechat-msg-time {
+  text-align: center;
+  color: #aaa;
+  font-size: 11px;
+  margin: 8px 0;
+}
+
+.wechat-msg {
+  display: flex;
+  gap: 8px;
+  max-width: 70%;
+}
+
+.wechat-msg.from-father {
+  align-self: flex-start;
+}
+
+.wechat-msg.from-other {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.wechat-msg .msg-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.wechat-msg .msg-bubble {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wechat-msg.from-father .msg-bubble {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+}
+
+.wechat-msg.from-other .msg-bubble {
+  background: #95ec69;
+}
+
+.wechat-msg .msg-bubble.echo-fragment {
+  background: rgba(179, 136, 255, 0.15);
+  border: 1px dashed var(--echo-color);
+  color: var(--echo-color);
+  font-style: italic;
+}
+
+.wechat-deleted-notice {
+  text-align: center;
+  color: #aaa;
+  font-size: 12px;
+  padding: 16px;
+  font-style: italic;
+}
+
+/* === 回收站 === */
+.recyclebin-app {
+  flex: 1;
+  overflow: auto;
+  background: #fff;
+}
+
+.recyclebin-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--win11-border);
+  background: #fafafa;
+}
+
+.recyclebin-toolbar button {
+  padding: 4px 12px;
+  background: #fff;
+  border: 1px solid var(--win11-border);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--win11-text);
+}
+
+.recyclebin-toolbar button:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+.recyclebin-toolbar button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.recyclebin-list {
+  padding: 8px 0;
+}
+
+.recyclebin-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.recyclebin-item:hover {
+  background: rgba(0,0,0,0.03);
+}
+
+.recyclebin-item.restored {
+  opacity: 0.5;
+}
+
+.recyclebin-item .rb-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.recyclebin-item .rb-info {
+  flex: 1;
+}
+
+.recyclebin-item .rb-name {
+  font-size: 13px;
+  color: var(--win11-text);
+}
+
+.recyclebin-item .rb-path {
+  font-size: 11px;
+  color: #999;
+}
+
+.recyclebin-item .rb-recovery {
+  font-size: 11px;
+  color: var(--win11-accent);
+}
+
+.recyclebin-item .rb-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.recyclebin-item .rb-actions button {
+  padding: 4px 12px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+.recyclebin-item .rb-restore-btn {
+  background: var(--win11-accent);
+  color: #fff;
+}
+
+.recyclebin-file-viewer {
+  padding: 20px 28px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.recyclebin-file-viewer .garbled {
+  color: #aaa;
+  letter-spacing: -1px;
+}
+
+.recyclebin-file-viewer .recovery-info {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 6px;
+  padding: 8px 14px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: #856404;
+}
+
+/* === 文件资源管理器 === */
+.fileexplorer-app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.fe-addressbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--win11-border);
+  background: #fafafa;
+  flex-shrink: 0;
+}
+
+.fe-addressbar .fe-nav-btn {
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.fe-addressbar .fe-nav-btn:hover {
+  background: rgba(0,0,0,0.06);
+}
+
+.fe-addressbar .fe-path {
+  flex: 1;
+  padding: 4px 12px;
+  background: #fff;
+  border: 1px solid var(--win11-border);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--win11-text);
+}
+
+.fe-sidebar {
+  width: 180px;
+  background: #fafafa;
+  border-right: 1px solid var(--win11-border);
+  padding: 8px 0;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.fe-sidebar-item {
+  padding: 6px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--win11-text);
+}
+
+.fe-sidebar-item:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+.fe-sidebar-item.active {
+  background: rgba(0,120,212,0.1);
+  color: var(--win11-accent);
+}
+
+.fe-content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.fe-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  background: #fff;
+}
+
+.fe-file-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fe-file-item {
+  width: 90px;
+  height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.fe-file-item:hover {
+  background: rgba(0,120,212,0.08);
+}
+
+.fe-file-item .fe-file-icon {
+  font-size: 32px;
+}
+
+.fe-file-item .fe-file-name {
+  font-size: 11px;
+  text-align: center;
+  word-break: break-all;
+  color: var(--win11-text);
+}
+
+.fe-file-item.locked .fe-file-icon {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.fe-file-item.locked .fe-file-name {
+  color: #999;
+}
+
+.fe-password-prompt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: 1px solid var(--win11-border);
+  border-radius: 8px;
+  padding: 24px 32px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  z-index: 200;
+  text-align: center;
+}
+
+.fe-password-prompt .pp-title {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.fe-password-prompt input {
+  width: 200px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.fe-password-prompt button {
+  padding: 6px 20px;
+  background: var(--win11-accent);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 13px;
+  margin: 0 4px;
+}
+
+.fe-password-prompt button.cancel {
+  background: #f0f0f0;
+  color: var(--win11-text);
+}
+
+.fe-password-prompt .pp-error {
+  color: var(--win11-error);
+  font-size: 12px;
+  margin-top: 8px;
+  min-height: 16px;
+}
+
+.fe-password-prompt .pp-hints {
+  color: #999;
+  font-size: 12px;
+  margin-top: 8px;
+  min-height: 16px;
+  line-height: 1.5;
+}
+
+.fe-file-viewer {
+  padding: 20px 28px;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* === 照片查看器 === */
+.photos-app {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.photos-sidebar {
+  width: 180px;
+  background: #1a1a1a;
+  padding: 8px 0;
+  flex-shrink: 0;
+}
+
+.photos-sidebar-item {
+  padding: 8px 16px;
+  color: #ddd;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.photos-sidebar-item:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.photos-sidebar-item.active {
+  background: rgba(255,255,255,0.1);
+}
+
+.photos-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background: #1a1a1a;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-content: flex-start;
+}
+
+.photo-thumb {
+  width: 160px;
+  height: 160px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  background: #333;
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-thumb:hover {
+  transform: scale(1.03);
+  transition: transform 0.2s;
+}
+
+.photo-thumb .photo-date {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.7);
+  color: #ddd;
+  font-size: 11px;
+  padding: 4px 8px;
+  text-align: center;
+}
+
+.photos-viewer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a0a;
+  padding: 20px;
+}
+
+.photos-viewer .photo-large {
+  font-size: 120px;
+  margin-bottom: 20px;
+}
+
+.photos-viewer .photo-meta {
+  color: #aaa;
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+/* === WPS 文档 === */
+.wps-app {
+  flex: 1;
+  overflow: auto;
+  background: #fff;
+  padding: 40px 60px;
+}
+
+.wps-doc-title {
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 24px;
+  color: var(--win11-text);
+}
+
+.wps-doc-body {
+  font-size: 14px;
+  line-height: 2;
+  color: var(--win11-text);
+  white-space: pre-wrap;
+}
+
+/* === 计算器 === */
+.calculator-app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #f3f3f3;
+  padding: 12px;
+}
+
+.calc-display {
+  background: #fff;
+  border: 1px solid var(--win11-border);
+  border-radius: 6px;
+  padding: 16px 20px;
+  text-align: right;
+  font-size: 32px;
+  font-family: var(--font-mono);
+  margin-bottom: 12px;
+  min-height: 70px;
+  overflow: hidden;
+}
+
+.calc-buttons {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.calc-btn {
+  background: #fff;
+  border: 1px solid var(--win11-border);
+  border-radius: 6px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.calc-btn:hover {
+  background: #f0f0f0;
+}
+
+.calc-btn:active {
+  background: #e0e0e0;
+}
+
+.calc-btn.operator {
+  background: #f0f0f0;
+}
+
+.calc-btn.equals {
+  background: var(--win11-accent);
+  color: #fff;
+}
+
+.calc-btn.equals:hover {
+  background: var(--win11-accent-hover);
+}
+
+.calc-secret {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 10px;
+  color: #ccc;
+}

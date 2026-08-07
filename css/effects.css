@@ -1,0 +1,274 @@
+/* ========================================
+   effects.css - 回响特效（闪烁/故障/文字渐变）
+   ======================================== */
+
+/* === 回响等级1：低语 === */
+.echo-lv1 .desktop-bg {
+  animation: subtleFlicker 8s ease-in-out;
+}
+
+@keyframes subtleFlicker {
+  0%, 95%, 100% { opacity: 1; }
+  96% { opacity: 0.97; }
+  97% { opacity: 1; }
+  98% { opacity: 0.98; }
+  99% { opacity: 1; }
+}
+
+.echo-lv1 .taskbar-clock {
+  animation: clockGlitch 30s ease-in-out;
+}
+
+@keyframes clockGlitch {
+  0%, 90%, 100% { color: #ddd; }
+  91% { color: var(--echo-color); }
+  92% { color: #ddd; }
+}
+
+/* === 回响等级2：涟漪 === */
+.echo-lv2 .desktop-bg {
+  animation: rippleWave 12s ease-in-out infinite;
+}
+
+@keyframes rippleWave {
+  0%, 80%, 100% { filter: none; }
+  85% { filter: hue-rotate(5deg) brightness(0.98); }
+  90% { filter: none; }
+}
+
+.echo-lv2 .wechat-chat-item.deleted .chat-preview {
+  animation: deletedChatFlicker 5s ease-in-out infinite;
+}
+
+@keyframes deletedChatFlicker {
+  0%, 70%, 100% { opacity: 0.4; }
+  75% { opacity: 0.8; color: var(--echo-color); }
+  80% { opacity: 0.4; }
+}
+
+/* === 回响等级3：断裂 === */
+.echo-lv3 .desktop-icons .app-icon {
+  animation: iconDisplacement 20s ease-in-out infinite;
+}
+
+@keyframes iconDisplacement {
+  0%, 85%, 100% { transform: translate(0, 0); }
+  87% { transform: translate(3px, -2px); }
+  89% { transform: translate(-2px, 1px); }
+  91% { transform: translate(1px, 2px); }
+  93% { transform: translate(0, 0); }
+}
+
+.echo-lv3 .window {
+  animation: windowShake 15s ease-in-out infinite;
+}
+
+@keyframes windowShake {
+  0%, 80%, 100% { transform: translate(0, 0); }
+  82% { transform: translate(-1px, 1px); }
+  84% { transform: translate(1px, -1px); }
+  86% { transform: translate(0, 0); }
+}
+
+.echo-lv3 .taskbar-clock #taskbarDate {
+  animation: dateJump 10s ease-in-out infinite;
+}
+
+@keyframes dateJump {
+  0%, 70%, 100% { color: #ddd; }
+  72% { color: var(--echo-color); content: "2028/12/2"; }
+  74% { color: #ddd; }
+}
+
+/* === 回响等级4：崩塌 === */
+.echo-lv4 .desktop {
+  animation: desktopShake 3s ease-in-out infinite;
+}
+
+@keyframes desktopShake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 1px); }
+  50% { transform: translate(1px, -2px); }
+  75% { transform: translate(2px, 1px); }
+}
+
+.echo-lv4 .desktop-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, transparent 0%, rgba(179,136,255,0.03) 50%, transparent 100%);
+  animation: scanLine 4s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.echo-lv4 .taskbar-clock {
+  animation: clockJumpLv4 5s ease-in-out infinite;
+}
+
+@keyframes clockJumpLv4 {
+  0%, 60%, 100% { color: #ddd; }
+  62% { color: var(--glitch-red); }
+  64% { color: var(--glitch-cyan); }
+  66% { color: var(--echo-color); }
+  68% { color: #ddd; }
+}
+
+.echo-lv4 .window {
+  animation: windowGlitchLv4 8s ease-in-out infinite;
+}
+
+@keyframes windowGlitchLv4 {
+  0%, 70%, 100% { 
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    filter: none;
+  }
+  72% { 
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), 2px 0 var(--glitch-red), -2px 0 var(--glitch-cyan);
+    filter: contrast(1.05);
+  }
+  74% { 
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    filter: none;
+  }
+}
+
+/* === 通用回响文字效果 === */
+.echo-text-flicker {
+  animation: textFlicker 0.1s ease-in-out;
+}
+
+@keyframes textFlicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; filter: blur(0.5px); }
+}
+
+.echo-text-glitch {
+  position: relative;
+}
+
+.echo-text-glitch::before,
+.echo-text-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.echo-text-glitch::before {
+  color: var(--glitch-red);
+  animation: glitchRed 0.3s ease-in-out;
+  z-index: -1;
+}
+
+.echo-text-glitch::after {
+  color: var(--glitch-cyan);
+  animation: glitchCyan 0.3s ease-in-out;
+  z-index: -2;
+}
+
+@keyframes glitchRed {
+  0%, 100% { transform: translate(0); }
+  50% { transform: translate(-2px, 1px); }
+}
+
+@keyframes glitchCyan {
+  0%, 100% { transform: translate(0); }
+  50% { transform: translate(2px, -1px); }
+}
+
+/* === 屏幕故障 === */
+.screen-glitch {
+  animation: screenGlitch 0.1s steps(1) ;
+}
+
+@keyframes screenGlitch {
+  0% { filter: none; transform: translate(0); }
+  20% { filter: hue-rotate(30deg) contrast(1.2); transform: translate(-1px, 0); }
+  40% { filter: hue-rotate(-20deg) brightness(1.1); transform: translate(1px, 0); }
+  60% { filter: invert(0.05) contrast(1.1); transform: translate(0, -1px); }
+  80% { filter: hue-rotate(10deg); transform: translate(0, 1px); }
+  100% { filter: none; transform: translate(0); }
+}
+
+/* === 文件内容渐变切换 === */
+.echo-version-transition {
+  animation: echoTransition 0.3s ease-in-out;
+}
+
+@keyframes echoTransition {
+  0% { opacity: 1; }
+  40% { opacity: 0.3; filter: blur(2px); }
+  60% { opacity: 0.3; filter: blur(2px); }
+  100% { opacity: 1; filter: blur(0); }
+}
+
+/* === 桌面文件出现动画 === */
+.desktop-file-appear {
+  animation: fileAppear 1s ease-out;
+}
+
+@keyframes fileAppear {
+  0% { opacity: 0; transform: scale(0.5); filter: brightness(2); }
+  50% { opacity: 0.8; transform: scale(1.1); filter: brightness(1.5); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+
+/* === 通知提示音动画 === */
+.notification-pulse {
+  animation: notificationPulse 0.5s ease-out 3;
+}
+
+@keyframes notificationPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 15px var(--win11-accent)); }
+}
+
+/* === 加载动画 === */
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* === 桌面加载动画 === */
+.desktop-loading {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9600;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.desktop-loading .spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255,255,255,0.1);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.desktop-loading .loading-text {
+  color: #aaa;
+  font-size: 14px;
+}

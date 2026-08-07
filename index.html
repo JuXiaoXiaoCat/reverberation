@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>回响 — Reverberation</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/desktop.css">
+<link rel="stylesheet" href="css/apps.css">
+<link rel="stylesheet" href="css/effects.css">
+</head>
+<body>
+
+<!-- ===== 前言场景 ===== -->
+<div id="prologue" class="prologue-screen hidden">
+  <div class="prologue-text"></div>
+</div>
+
+<!-- ===== 锁屏界面 ===== -->
+<div id="lockscreen" class="lockscreen hidden">
+  <div class="lockscreen-bg"></div>
+  <div class="lockscreen-time">
+    <div class="lockscreen-clock" id="lockClock">08:00</div>
+    <div class="lockscreen-date" id="lockDate">2028年12月1日 周五</div>
+  </div>
+  <div class="lockscreen-hint">点击任意处继续</div>
+</div>
+
+<!-- ===== 登录界面 ===== -->
+<div id="loginScreen" class="login-screen hidden">
+  <div class="login-card">
+    <div class="login-avatar">👨‍👦</div>
+    <div class="login-username">linjunsheng</div>
+    <input type="password" id="loginPassword" class="login-input" placeholder="输入密码" autocomplete="off">
+    <div class="login-hint">提示：纯数字</div>
+    <div class="login-error" id="loginError"></div>
+    <div class="login-hints-area" id="loginHintsArea"></div>
+    <button class="login-btn" id="loginBtn" onclick="App.loginAttempt()">→</button>
+  </div>
+</div>
+
+<!-- ===== Win11 桌面 ===== -->
+<div id="desktop" class="desktop hidden">
+  <div class="desktop-bg"></div>
+
+  <!-- 桌面图标区 -->
+  <div class="desktop-icons" id="desktopIcons">
+    <!-- 图标由 JS 动态生成 -->
+  </div>
+
+  <!-- 窗口容器 -->
+  <div id="windowContainer"></div>
+
+  <!-- 任务栏 -->
+  <div class="taskbar" id="taskbar">
+    <div class="taskbar-start" onclick="App.clickStart()">
+      <span class="start-icon">⊞</span>
+    </div>
+    <div class="taskbar-search">
+      <input type="text" placeholder="搜索" id="taskbarSearch" onkeydown="App.taskbarSearch(event)">
+    </div>
+    <div class="taskbar-icons" id="taskbarIcons"></div>
+    <div class="taskbar-tray">
+      <span class="tray-icon">🔇</span>
+      <span class="tray-icon">📶</span>
+      <span class="tray-clock">
+        <span id="taskbarTime">08:00</span>
+        <span id="taskbarDate">2028/12/1</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 结局界面 ===== -->
+<div id="endingScreen" class="ending-screen hidden">
+  <div class="ending-text" id="endingText"></div>
+  <div class="ending-stats" id="endingStats"></div>
+  <button class="ending-restart" onclick="App.restart()">重新开始</button>
+</div>
+
+<!-- ===== 叙事覆层 ===== -->
+<div id="narrativeOverlay" class="narrative-overlay hidden">
+  <div class="narrative-text" id="narrativeText"></div>
+  <div class="narrative-continue hidden" id="narrativeContinue" onclick="App.continueNarrative()">点击继续</div>
+</div>
+
+<!-- ===== 提示气泡 ===== -->
+<div id="hintBubble" class="hint-bubble hidden"></div>
+
+<!-- ===== 开始菜单弹窗 ===== -->
+<div id="startMenu" class="start-menu hidden">
+  <div class="start-menu-content">
+    <p>系统正在执行关键进程，无法关机。</p>
+    <div style="display:flex; gap:8px; justify-content:center; margin-top:12px;">
+      <button onclick="App.closeStartMenu()">确定</button>
+      <button onclick="App.closeLaptop()" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.15);">合上电脑</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 数据文件 ===== -->
+<script src="data/files.js"></script>
+<script src="data/emails.js"></script>
+<script src="data/chats.js"></script>
+<script src="data/browser.js"></script>
+<script src="data/puzzles.js"></script>
+<script src="data/echoes.js"></script>
+
+<!-- ===== 核心 JS ===== -->
+<script src="js/state.js"></script>
+<script src="js/save.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/echo.js"></script>
+<script src="js/hint.js"></script>
+
+<!-- ===== 应用模块 ===== -->
+<script src="js/apps/notepad.js"></script>
+<script src="js/apps/email.js"></script>
+<script src="js/apps/browser.js"></script>
+<script src="js/apps/wechat.js"></script>
+<script src="js/apps/recyclebin.js"></script>
+<script src="js/apps/fileexplorer.js"></script>
+<script src="js/apps/wps.js"></script>
+<script src="js/apps/photos.js"></script>
+<script src="js/apps/calculator.js"></script>
+
+<!-- ===== 主入口 ===== -->
+<script src="js/main.js"></script>
+
+</body>
+</html>

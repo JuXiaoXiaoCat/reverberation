@@ -1,0 +1,307 @@
+/* ========================================
+   main.css - 全局样式 + CSS变量 + 重置
+   ======================================== */
+
+:root {
+  /* Win11 主题色 */
+  --win11-accent: #0078d4;
+  --win11-accent-hover: #1a86d9;
+  --win11-bg: #1a1a1a;
+  --win11-window-bg: #f3f3f3;
+  --win11-titlebar: #ffffff;
+  --win11-taskbar: #1a1a1a;
+  --win11-border: #e0e0e0;
+  --win11-text: #1a1a1a;
+  --win11-text-secondary: #666;
+  --win11-error: #d13438;
+  --win11-success: #107c10;
+
+  /* 桌面壁纸渐变 */
+  --wallpaper-gradient: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 30%, #0d1117 60%, #0a0e27 100%);
+
+  /* 回响色 */
+  --echo-color: #b388ff;
+  --echo-glow: rgba(179, 136, 255, 0.3);
+  --glitch-red: #ff0040;
+  --glitch-cyan: #00ffff;
+
+  /* 字体 */
+  --font-ui: "Segoe UI", "Microsoft YaHei", "微软雅黑", sans-serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--win11-text);
+  background: #000;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a0a0a0;
+}
+
+/* 通用按钮 */
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+input {
+  font-family: var(--font-ui);
+  outline: none;
+  border: 1px solid var(--win11-border);
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+input:focus {
+  border-color: var(--win11-accent);
+}
+
+/* === 前言场景 === */
+.prologue-screen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  cursor: pointer;
+}
+
+.prologue-text {
+  max-width: 600px;
+  padding: 40px;
+  color: #ddd;
+  font-size: 16px;
+  line-height: 2.2;
+  white-space: pre-line;
+  text-align: left;
+}
+
+.prologue-text p {
+  opacity: 0;
+  animation: fadeInLine 1.5s forwards;
+}
+
+.prologue-text p.skip-anim {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes fadeInLine {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === 叙事覆层 === */
+.narrative-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9000;
+  cursor: pointer;
+}
+
+.narrative-text {
+  max-width: 650px;
+  padding: 40px;
+  color: #ccc;
+  font-size: 16px;
+  line-height: 2.4;
+  white-space: pre-line;
+  text-align: left;
+}
+
+.narrative-continue {
+  position: absolute;
+  bottom: 60px;
+  color: rgba(255,255,255,0.5);
+  font-size: 14px;
+  animation: breathe 2s ease-in-out infinite;
+  cursor: pointer;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* === 结局界面 === */
+.ending-screen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  overflow-y: auto;
+}
+
+.ending-text {
+  max-width: 650px;
+  padding: 40px;
+  color: #ddd;
+  font-size: 16px;
+  line-height: 2.4;
+  white-space: pre-line;
+  text-align: left;
+}
+
+.ending-restart {
+  margin-top: 30px;
+  padding: 10px 30px;
+  background: transparent;
+  border: 1px solid #555;
+  color: #aaa;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ending-restart:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.ending-stats {
+  margin-top: 20px;
+  font-size: 13px;
+  color: #666;
+  line-height: 1.8;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.ending-stats.show {
+  opacity: 1;
+}
+
+.ending-stats .stat-hint {
+  margin-top: 8px;
+  font-style: italic;
+  color: #555;
+}
+
+/* === 提示气泡 === */
+.hint-bubble {
+  position: fixed;
+  bottom: 60px;
+  right: 20px;
+  max-width: 320px;
+  padding: 16px 20px;
+  background: rgba(0, 120, 212, 0.95);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+  z-index: 8000;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  animation: hintSlideIn 0.5s ease-out;
+  cursor: pointer;
+}
+
+@keyframes hintSlideIn {
+  from { transform: translateX(400px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* === 开始菜单弹窗 === */
+.start-menu {
+  position: fixed;
+  bottom: 48px;
+  left: 0;
+  width: 400px;
+  background: rgba(43, 43, 43, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 8px 8px 0 0;
+  padding: 20px;
+  z-index: 7000;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.4);
+}
+
+.start-menu-content p {
+  color: #ddd;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.start-menu-content button {
+  padding: 6px 20px;
+  background: var(--win11-accent);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+/* === 灰显状态 === */
+.app-icon.disabled {
+  opacity: 0.3;
+  filter: grayscale(1);
+  cursor: not-allowed;
+}
+
+.app-icon.highlighted {
+  animation: iconHighlight 2s ease-in-out infinite;
+}
+
+@keyframes iconHighlight {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  50% { filter: drop-shadow(0 0 8px var(--win11-accent)); }
+}
+
+/* === 脉动动画（首次引导） === */
+.pulse-once {
+  animation: pulseOnce 0.5s ease-out;
+}
+
+@keyframes pulseOnce {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); filter: drop-shadow(0 0 10px var(--win11-accent)); }
+  100% { transform: scale(1); }
+}
+
+/* === 文本选择 === */
+.selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
