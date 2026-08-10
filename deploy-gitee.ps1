@@ -1,68 +1,73 @@
-# deploy-gitee.ps1 - Deploy to Gitee Pages (China CDN)
-# Usage: Right-click -> PowerShell -> Run
-# Or: powershell -ExecutionPolicy Bypass -File deploy-gitee.ps1
-
+# deploy-gitee.ps1 - Deploy to Gitee Pages
 $ErrorActionPreference = "Continue"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "  Deploy to Gitee Pages (China CDN)" -ForegroundColor Cyan
+Write-Host "  Deploy to Gitee Pages" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
 Set-Location $PSScriptRoot
 
-# Check Git
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
     Write-Host "[ERROR] Git not found. Install: https://git-scm.com" -ForegroundColor Red
-    Read-Host "Press Enter to exit"
+    Read-Host "Press Enter"
     exit 1
 }
 
-# Init repo
-if (-not (Test-Path ".git")) {
-    Write-Host "[1/3] Init Git repo..." -ForegroundColor Yellow
-    git init
-    git add .
-    git commit -m "feat: reverberation v1.0"
-} else {
-    Write-Host "[1/3] Git repo exists" -ForegroundColor Green
+# Step 1: Ensure on main branch
+Write-Host "[1/3] Checking branch..." -ForegroundColor Yellow
+$currentBranch = git rev-parse --abbrev-ref HEAD 2>$null
+if ($currentBranch -ne "main") {
+    Write-Host "  Switching to main..." -ForegroundColor Gray
+    git branch -M main
 }
+Write-Host "  On branch: main" -ForegroundColor Green
 
+# Step 2: Push
 Write-Host ""
-$username = Read-Host "Enter your Gitee username"
-$repoName = Read-Host "Enter repo name (default: reverberation)"
+$username = Read-Host "Enter Gitee username"
+$repoName = Read-Host "Enter repo name"
 if ([string]::IsNullOrWhiteSpace($repoName)) { $repoName = "reverberation" }
 
 Write-Host ""
-Write-Host "[2/3] Push to Gitee..." -ForegroundColor Yellow
+Write-Host "[2/3] Pushing to Gitee..." -ForegroundColor Yellow
 
 git remote remove origin 2>$null
 git remote add origin "https://gitee.com/$username/$repoName.git"
-git branch -M main
 git push -u origin main
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host ""
-    Write-Host "[FAIL] Push failed. Possible reasons:" -ForegroundColor Red
+    Write-Host "[FAIL] Push failed." -ForegroundColor Red
     Write-Host "  1. Create repo first: https://gitee.com/projects/new"
-    Write-Host "  2. Configure auth: https://gitee.com/help/articles/4188"
-    Write-Host "  3. For HTTPS auth, use: https://USERNAME:PASSWORD@gitee.com/..."
-    Read-Host "Press Enter to exit"
+    Write-Host "  2. For auth, use token: https://gitee.com/profile/personal_access_tokens"
+    Write-Host "  3. Or set remote URL with token: https://USERNAME:TOKEN@gitee.com/$username/$repoName.git"
+    Read-Host "Press Enter"
     exit 1
 }
 
+# Step 3: Pages setup guide
 Write-Host ""
 Write-Host "========================================" -ForegroundColor Green
 Write-Host "  Push successful!" -ForegroundColor Green
 Write-Host "========================================" -ForegroundColor Green
 Write-Host ""
-Write-Host "Next steps on Gitee:"
-Write-Host "  1. Open: https://gitee.com/$username/$repoName/pages"
-Write-Host "  2. Select 'main' branch -> '/' directory"
-Write-Host "  3. Click Start"
+Write-Host "[3/3] Enable Gitee Pages (manual steps):" -ForegroundColor Yellow
 Write-Host ""
-Write-Host "Your URL (China CDN):" -ForegroundColor Cyan
-Write-Host "  https://$username.gitee.io/$repoName/" -ForegroundColor Yellow
+Write-Host "  1. Complete real-name verification first:"
+Write-Host "     https://gitee.com/profile/realname"
+Write-Host "     (Gitee Pages requires real-name verified account)"
 Write-Host ""
-Read-Host "Press Enter to exit"
+Write-Host "  2. After verification, enable Pages:"
+Write-Host "     https://gitee.com/$username/$repoName/pages"
+Write-Host "     Branch: main, Directory: /"
+Write-Host ""
+Write-Host "  3. Your URL will be:" -ForegroundColor Cyan
+Write-Host "     https://$username.gitee.io/$repoName/" -ForegroundColor Yellow
+Write-Host ""
+Write-Host "  ALTERNATIVE (no real-name needed):"
+Write-Host "  Use cpolar tunnel - see share-tunnel.ps1"
+Write-Host "  Download: https://www.cpolar.com"
+Write-Host ""
+Read-Host "Press Enter"
